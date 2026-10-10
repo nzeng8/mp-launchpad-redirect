@@ -19,7 +19,10 @@ public final class RedirectNetwork {
         // This handler matters on the host/server.
         netServer.addPacketHandler(packetType, RedirectNetwork::handleRequest);
 
-        Log.info("[Multiplayer Landing Pad] Registered redirect packet handler.");
+        Log.info(
+                    "[Multiplayer Landing Pad] Registered redirect packet handler: @ (serverPacketReliable client-to-host).",
+                    packetType
+                );
     }
 
     /**
@@ -35,11 +38,20 @@ public final class RedirectNetwork {
         );
 
         if (net.client()) {
-            // We're a multiplayer client.
-            // Ask the host to perform the redirect.
-            Call.clientPacketReliable(
+            String contents = Integer.toString(item.id);
+            Log.info(
+                "[Multiplayer Landing Pad] Sending redirect request to host: type=@ itemId=@ item=@",
                 packetType,
-                Integer.toString(item.id)
+                contents,
+                item.name
+            );
+
+            // V8 names this RPC for its receiver: serverPacketReliable goes client -> host.
+            Call.serverPacketReliable(packetType, contents);
+
+            Log.info(
+                "[Multiplayer Landing Pad] Redirect send call returned: itemId=@ (not a host acknowledgement).",
+                contents
             );
         } else {
             // We're the host/singleplayer.
@@ -51,15 +63,17 @@ public final class RedirectNetwork {
      * Runs on the host when a client sends the request.
      */
     private static void handleRequest(Player player, String contents) {
-        if (player == null) {
-            return;
-        }
-
         Log.info(
-            "[Multiplayer Landing Pad] Received redirect packet from @: @",
-            player.name,
+            "[Multiplayer Landing Pad] Received redirect packet: client=@ sender=@ contents=@",
+            net.client(),
+            player == null ? "<null>" : player.name,
             contents
         );
+
+        if (player == null) {
+            Log.warn("[Multiplayer Landing Pad] Rejected redirect packet: missing player.");
+            return;
+        }
 
         if (!state.isCampaign()) {
             Log.warn(

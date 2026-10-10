@@ -17,6 +17,7 @@ public class MultiplayerLandingPad extends Mod {
     @Override
     public void init() {
         RedirectNetwork.register();
+        LandingPadUI.install();
 
         Log.info("Multiplayer Landing Pad initialized.");
     }
