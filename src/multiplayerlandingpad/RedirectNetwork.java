@@ -18,11 +18,6 @@ public final class RedirectNetwork {
     public static void register() {
         // This handler matters on the host/server.
         netServer.addPacketHandler(packetType, RedirectNetwork::handleRequest);
-
-        Log.info(
-                    "[Multiplayer Landing Pad] Registered redirect packet handler: @ (serverPacketReliable client-to-host).",
-                    packetType
-                );
     }
 
     /**
@@ -31,28 +26,10 @@ public final class RedirectNetwork {
     public static void requestRedirect(Item item) {
         if (item == null) return;
 
-        Log.info(
-            "[Multiplayer Landing Pad] requestRedirect called. client=@ item=@",
-            net.client(),
-            item.name
-        );
-
         if (net.client()) {
             String contents = Integer.toString(item.id);
-            Log.info(
-                "[Multiplayer Landing Pad] Sending redirect request to host: type=@ itemId=@ item=@",
-                packetType,
-                contents,
-                item.name
-            );
-
             // V8 names this RPC for its receiver: serverPacketReliable goes client -> host.
             Call.serverPacketReliable(packetType, contents);
-
-            Log.info(
-                "[Multiplayer Landing Pad] Redirect send call returned: itemId=@ (not a host acknowledgement).",
-                contents
-            );
         } else {
             // We're the host/singleplayer.
             LandingPadRedirect.redirectToCurrentSector(item);
@@ -63,12 +40,6 @@ public final class RedirectNetwork {
      * Runs on the host when a client sends the request.
      */
     private static void handleRequest(Player player, String contents) {
-        Log.info(
-            "[Multiplayer Landing Pad] Received redirect packet: client=@ sender=@ contents=@",
-            net.client(),
-            player == null ? "<null>" : player.name,
-            contents
-        );
 
         if (player == null) {
             Log.warn("[Multiplayer Landing Pad] Rejected redirect packet: missing player.");

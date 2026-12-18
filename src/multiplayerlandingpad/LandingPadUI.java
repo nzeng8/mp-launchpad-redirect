@@ -1,7 +1,6 @@
 package multiplayerlandingpad;
 
 import arc.scene.ui.layout.Table;
-import arc.util.Log;
 
 import mindustry.content.Blocks;
 import mindustry.gen.Icon;
@@ -24,12 +23,6 @@ public final class LandingPadUI {
 
             @Override
             public void buildConfiguration(Table table) {
-
-                Log.info(
-                    "[Multiplayer Landing Pad] CUSTOM buildConfiguration called! client=@",
-                    net.client()
-                );
-
                 // Reproduce vanilla's item selection UI.
                 ItemSelection.buildTable(
                     landingPad,
@@ -43,9 +36,6 @@ public final class LandingPadUI {
 
                 // Don't show redirect controls for fake Landing Pads.
                 if (isFake()) {
-                    Log.info(
-                        "[Multiplayer Landing Pad] Landing Pad is fake; skipping redirect UI."
-                    );
                     return;
                 }
 
@@ -59,27 +49,11 @@ public final class LandingPadUI {
                         Styles.clearNonei,
                         40f,
                         () -> {
-                            Log.info(
-                                "[Multiplayer Landing Pad] BUTTON CALLBACK ENTERED. client=@ config=@",
-                                net.client(),
-                                config
-                            );
-
                             Item selected = config;
 
                             if (selected == null) {
-                                Log.warn(
-                                    "[Multiplayer Landing Pad] Button clicked but config is null."
-                                );
                                 return;
                             }
-
-                            Log.info(
-                                "[Multiplayer Landing Pad] Redirect button clicked. client=@ item=@",
-                                net.client(),
-                                selected.name
-                            );
-
                             RedirectNetwork.requestRedirect(selected);
                         }
                     )
@@ -88,14 +62,5 @@ public final class LandingPadUI {
                 }).fillX().left();
             }
         };
-
-        Log.info(
-            "[Multiplayer Landing Pad] buildType replaced: @",
-            landingPad.buildType
-        );
-
-        Log.info(
-            "[Multiplayer Landing Pad] Installed Landing Pad UI."
-        );
     }
 }
