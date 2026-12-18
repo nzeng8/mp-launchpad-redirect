@@ -1,4 +1,4 @@
-package multiplayerlandingpad;
+package mplaunchpad;
 
 import mindustry.type.Item;
 import mindustry.type.Sector;

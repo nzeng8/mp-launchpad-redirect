@@ -1,8 +1,8 @@
-package multiplayerlandingpad;
+package mplaunchpad;
 
 import mindustry.mod.Mod;
 
-public class MultiplayerLandingPad extends Mod {
+public class MPLaunchPad extends Mod {
 
     @Override
     public void init() {

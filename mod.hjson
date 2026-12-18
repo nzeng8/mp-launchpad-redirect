@@ -1,17 +1,17 @@
 #the mod name as displayed in-game
-displayName: "Multiplayer Landing Pad"
+displayName: "MP Launch Pad Redirect"
 
 #the internal name of your mod
-name: "multiplayer-landing-pad"
+name: "mp-launchpad-redirect"
 
 #your name
 author: "Light"
 
 #the fully qualified main class of the mod
-main: "multiplayerlandingpad.MultiplayerLandingPad"
+main: "mplaunchpad.MPLaunchPad"
 
 #the mod description as seen in the mod dialog
-description: "Allows teammates to request Landing Pad redirects in multiplayer campaigns."
+description: "Allows teammates to request Launch Pad redirects in multiplayer campaigns."
 
 #the mod version
 version: 1.0.0

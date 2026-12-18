@@ -1,4 +1,4 @@
-package multiplayerlandingpad;
+package mplaunchpad;
 
 import arc.util.Log;
 import mindustry.gen.Call;
